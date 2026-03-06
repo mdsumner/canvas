@@ -1,0 +1,22 @@
+Package: canvas
+Title: A Spatial Canvas
+Version: 0.0.0.9000
+Authors@R:
+    person("Michael", "Sumner", , "mdsumner@gmail.com", role = c("aut", "cre"))
+Description: A canvas is a rectangular region of space with a coordinate
+    reference system. It has no opinions about whether your extent is
+    geographically valid. Accepts place names, coordinates, bounding boxes,
+    MGRS codes, Sentinel-2 URLs, Google Maps URLs, and other spatial strings
+    as input. Returns plain numeric vectors. Does not depend on any geo
+    software.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Suggests:
+    location,
+    lutz,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+URL: https://github.com/hypertidy/canvas
+BugReports: https://github.com/hypertidy/canvas/issues
