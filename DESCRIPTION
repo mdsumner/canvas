@@ -18,5 +18,5 @@ Suggests:
     lutz,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
-URL: https://github.com/hypertidy/canvas
-BugReports: https://github.com/hypertidy/canvas/issues
+URL: https://github.com/mdsumner/canvas
+BugReports: https://github.com/mdsumner/canvas/issues
