@@ -9,8 +9,8 @@ canvas(x, crs = "OGC:CRS84")
 \arguments{
 \item{x}{input — see Details for accepted kinds}
 
-\item{crs}{coordinate reference system, any string accepted by your
-downstream tools. Defaults to \code{"OGC:CRS84"} (lon/lat WGS84).}
+\item{crs}{coordinate reference system string. Defaults to \code{"OGC:CRS84"}.
+Ignored for MGRS and S2 inputs which carry their own UTM CRS.}
 }
 \value{
 a \code{canvas} object
@@ -23,24 +23,26 @@ valid — it is a frame for a map, not a database record.
 \details{
 Accepts a wide range of input kinds:
 \itemize{
-\item A place name string: \code{"Tasmania"}, \code{"Heard Island"}
 \item A numeric bbox vector: \code{c(xmin, xmax, ymin, ymax)}
-\item A numeric point vector: \code{c(lon, lat)} — returns a zero-extent canvas
-\item An MGRS code: \code{"55GBV"}
-\item A Sentinel-2 scene ID or S3/STAC path containing an MGRS tile
-\item A Google Maps or OpenStreetMap URL containing coordinates
-\item A DMS string: \code{"46.1672°S 168.3407°E"}
+\item A numeric point vector: \code{c(lon, lat)} — zero-extent canvas
+\item An MGRS code: \code{"55GBV"} (requires \code{mgrsrev})
+\item A Sentinel-2 scene ID or S3/STAC path (requires \code{mgrsrev})
+\item A Google Maps URL: \verb{@lat,lon,\{dist\}m} yields a bbox; zoom-only yields a point
+\item An OSM URL with \verb{#map=zoom/lat/lon}
+\item A DMS or decimal degree string: \code{"46.1672°S 168.3407°E"}
+\item A place name: \code{"Tasmania"} (requires \code{hypertidy/location})
 }
 
 No coordinate checking is performed. A canvas at longitude 185 is valid.
-Your data pipeline handles what happens at the edges.
 }
 \examples{
 canvas(c(143.8, 148.9, -43.6, -39.6))
 canvas(c(147.3, -42.9))
-canvas("55GBV")
+canvas("https://www.google.com/maps/@-53.0758606,73.1852975,87976m")
+canvas("https://www.google.com/maps/@-42.8826,147.3257,14z")
+canvas("42.8826S, 147.3257E")
 \dontrun{
-canvas("Tasmania")  # requires location package
-canvas("https://maps.google.com/?q=-42.8826,147.3257")
+canvas("55GBV")           # requires mgrsrev
+canvas("Tasmania")        # requires location
 }
 }

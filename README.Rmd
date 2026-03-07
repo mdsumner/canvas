@@ -32,11 +32,6 @@ library(canvas)
 
 # from a bbox
 canvas(c(143.8, 148.9, -43.6, -39.6))
-#> Heard Island
-#>   input : bbox(143.8, 148.9, -43.6, -39.6)
-#>   bbox  : 143.8000, 148.9000, -43.6000, -39.6000  (xmin, xmax, ymin, ymax)
-#>   size  : 5.1000 x 4.0000  (native coords)
-#>   CRS   : OGC:CRS84
 
 # from an MGRS tile
 canvas("55GBV")

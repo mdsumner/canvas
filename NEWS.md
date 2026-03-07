@@ -1,5 +1,8 @@
 # canvas (development version)
 
+* Now derive bounding box from google maps url. 
+
+
 ## canvas 0.0.0.9000
 
 * Initial stub.

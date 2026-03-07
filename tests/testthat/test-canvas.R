@@ -137,3 +137,35 @@ test_that("print.canvas() runs without error", {
   cv <- canvas(c(143.8, 148.9, -43.6, -39.6)) |> buffer(0.5) |> snap(0.25)
   expect_output(print(cv))
 })
+
+test_that("canvas() from Google Maps @lat,lon,{dist}m yields bbox", {
+  cv <- canvas("https://www.google.com/maps/@-53.0758606,73.1852975,87976m")
+  expect_s3_class(cv, "canvas")
+  expect_equal(cv$seed$kind, "url")
+  expect_equal(cv$seed$dist_m, 87976)
+  # extent should be non-zero
+  expect_gt(diff(cv$bbox[c("xmin", "xmax")]), 0)
+  expect_gt(diff(cv$bbox[c("ymin", "ymax")]), 0)
+  # centre should be close to input coords
+  expect_equal(as_point(cv)[["x"]], 73.1852975, tolerance = 1e-4)
+  expect_equal(as_point(cv)[["y"]], -53.0758606, tolerance = 1e-4)
+})
+
+test_that("canvas() from Google Maps @lat,lon,zoomz yields point", {
+  cv <- canvas("https://www.google.com/maps/@-42.8826,147.3257,14z")
+  expect_equal(cv$seed$kind, "url")
+  expect_null(cv$seed$dist_m)
+  expect_equal(diff(cv$bbox[c("xmin", "xmax")]), 0)  # zero-extent
+})
+
+test_that("S2 canvas carries UTM CRS", {
+  skip_if_not_installed("mgrsrev")
+  cv <- canvas("s3://sentinel-s2-l2a/tiles/55/G/BV/2023/1/1/0/")
+  expect_match(cv$crs, "^EPSG:327")  # southern hemisphere UTM
+})
+
+test_that("MGRS canvas carries UTM CRS", {
+  skip_if_not_installed("mgrsrev")
+  cv <- canvas("55GBV")
+  expect_match(cv$crs, "^EPSG:327")
+})
