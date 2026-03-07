@@ -64,7 +64,7 @@ canvas(c(178, 179, -10, 10)) |> buffer(5)
 cv <- canvas(c(143.8, 148.9, -43.6, -39.6))
 as_bbox(cv)   # named: xmin xmax ymin ymax
 as_point(cv)  # centre: x y
-as.numeric(cv) # unnamed vector
+as.numeric(cv$bbox) # unnamed vector
 ```
 
 ## Philosophy

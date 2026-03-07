@@ -7,38 +7,21 @@
 ## Conversion is approximate — sufficient for canvas purposes.
 
 .parse_mgrs <- function(x) {
-  pat <- "^([0-9]{1,2})([C-HJ-NP-X])([A-HJ-NP-Z]{2})([0-9]{0,10})$"
-  m <- regmatches(x, regexec(pat, trimws(x), ignore.case = FALSE))[[1L]]
-  if (length(m) == 0L) return(NULL)
+  if (!requireNamespace("mgrsrev", quietly = TRUE)) return(NULL)
+  result <- tryCatch(mgrsrev::mgrs_reverse(x), error = function(e) NULL)
+  if (is.null(result)) return(NULL)
 
-  zone_num  <- as.integer(m[2L])
-  band      <- m[3L]
-  sq        <- m[4L]
-  digits    <- m[5L]
-
-  ## Approximate zone centre longitude
-  lon_centre <- (zone_num - 1L) * 6 - 177
-
-  ## Approximate latitude band centre from letter
-  bands <- strsplit("CDEFGHJKLMNPQRSTUVWX", "")[[1L]]
-  band_idx <- match(toupper(band), bands)
-  lat_centre <- -80 + (band_idx - 1L) * 8 + 4
-
-  ## Tile size: 100km ≈ 0.9 degrees lat, varies with lon
-  dlat <- 0.45
-  dlon <- 0.45 / cos(lat_centre * pi / 180)
+  # result is in UTM for the zone — need to carry the CRS
+  zone  <- result["zone"]
+  northp <- result["northp"]
+  crs <- sprintf("EPSG:%d", 32600L + as.integer(zone) + if (!northp) 100L else 0L)
 
   list(
-    code = paste0(m[2L], m[3L], m[4L]),
-    bbox = c(
-      xmin = lon_centre - dlon,
-      xmax = lon_centre + dlon,
-      ymin = lat_centre - dlat,
-      ymax = lat_centre + dlat
-    )
+    code = x,
+    bbox = unname(result[c("xmin", "xmax", "ymin", "ymax")]),
+    crs  = crs
   )
 }
-
 ## Sentinel-2 -------------------------------------------------------------
 ## Extract MGRS tile from S2 scene IDs, S3 paths, STAC hrefs
 ## e.g. "S2A_MSIL2A_20230101T000000_N0509_R000_T55GBV_20230101T000000"
